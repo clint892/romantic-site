@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Molenta</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Pacifico&family=Pinyon+Script&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* Lighter pink gradient for a fresh rose feel */
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe4e6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Large Floating Romantic Background (Hearts, Bears, Roses) */
+        .float-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .item {
+            position: absolute;
+            bottom: -50px;
+            animation: moveUp 7s linear infinite;
+            opacity: 0.6;
+            user-select: none;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
+        }
+
+        /* The Card */
+        .romance-card {
+            background: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
+            width: 90%;
+            max-width: 480px;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 45px rgba(214, 51, 132, 0.15);
+            text-align: center;
+            border: 4px solid #ffb6c1;
+            position: relative;
+            z-index: 10;
+            animation: fadeInScale 1.8s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Large Top Icons (Hearts, Bears, Roses) */
+        .top-icons {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .icon-heart {
+            color: #d63384;
+            animation: pulse 1.5s infinite;
+        }
+
+        .icon-bear {
+            font-size: 3rem;
+            animation: wobble 2s infinite ease-in-out;
+        }
+
+        .icon-rose {
+            font-size: 3.5rem;
+            animation: roseSway 2.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        @keyframes roseSway {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(3deg); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d63384;
+            font-size: 2.8rem;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .molenta-name {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3.8rem;
+            color: #d63384;
+            display: block;
+            margin-top: -15px;
+            margin-bottom: 25px;
+        }
+
+        .letter-text {
+            font-size: 1.5rem;
+            line-height: 1.7;
+            color: #444;
+            text-align: left;
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+
+        .letter-text b {
+            color: #d63384;
+            font-size: 1.6rem;
+        }
+
+        .signature {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            color: #d63384;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        /* The Love Button */
+        .love-btn {
+            background: linear-gradient(135deg, #ff4d6d 0%, #d63384 100%);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.6rem;
+            font-family: 'Caveat', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(214, 51, 132, 0.4);
+            margin-top: 25px;
+        }
+
+        .love-btn:hover {
+            background: linear-gradient(135deg, #ff758f 0%, #e83e8c 100%);
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.5);
+        }
+
+        /* The Final Revealed Message (Now with Roses) */
+        #finalMessage {
+            display: none;
+            margin-top: 40px;
+            font-size: 2.4rem;
+            color: #d63384;
+            font-family: 'Pinyon Script', cursive;
+            border-top: 2px dashed #ffb6c1;
+            padding-top: 25px;
+            animation: messageFadeIn 1.5s ease-out;
+        }
+
+        @keyframes messageFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .final-roses {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="float-wrap" id="bg"></div>
+
+    <div class="romance-card">
+        <div class="top-icons">
+            <span class="icon-bear">🧸</span>
+            <span class="icon-rose">🌹</span>
+            <span class="icon-heart">❤</span>
+            <span class="icon-rose">🌹</span>
+            <span class="icon-bear">🧸</span>
+        </div>
+
+        <h1>For My</h1>
+        <span class="molenta-name">Molenta</span>
+
+        <div class="letter-text">
+            I’ve been carrying the weight of the last moments we shared, and my heart feels incomplete without you. <br><br>
+            Beyond the mistakes and the silence, there is a truth that hasn't faded: <b>you are incredibly precious to me.</b> I value your heart, your presence, and everything we’ve built together more than I can easily say. <br><br>
+            I’m working on being the man you actually deserve. You’ve always been worth the effort, and you always will be.
+        </div>
+
+        <div class="signature">With all my love,<br>Austine</div>
+
+        <button class="love-btn" id="btn" onclick="showLove()">Click here, Molenta</button>
+
+        <div id="finalMessage">
+            <span class="final-roses">🌹🌹🌹</span>
+            My world is simply better with you in it. I'm never giving up on us.
+        </div>
+    </div>
+
+    <script>
+        // Create random floating romantic items
+        const bg = document.getElementById('bg');
+        // Added more rose-themed items
+        const items = ['❤', '🧸', '💖', '🌹', '✨', '🌹'];
+
+        function createItem() {
+            const item = document.createElement('div');
+            item.classList.add('item');
+            item.innerHTML = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = Math.random() * 25 + 25 + 'px'; // Larger floating elements
+            item.style.animationDuration = Math.random() * 4 + 5 + 's';
+            bg.appendChild(item);
+            setTimeout(() => item.remove(), 8000);
+        }
+
+        setInterval(createItem, 350); // Faster background element creation
+
+        function showLove() {
+            // Hide the button smoothly
+            const btn = document.getElementById('btn');
+            btn.style.opacity = '0';
+            setTimeout(() => {
+                btn.style.display = 'none';
+                // Show the final message
+                document.getElementById('finalMessage').style.display = 'block';
+            }, 400);
+            
+            // Celebration burst! (Extra hearts and roses)
+            for(let i=0; i<35; i++) {
+                setTimeout(createItem, i * 40);
+            }
+        }
+    </script>
+</body>
+</html>
